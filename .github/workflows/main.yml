@@ -14,7 +14,8 @@ jobs:
     steps:
       - uses: athul/waka-readme@master
         with:
-          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+          # WakaTime requires an OAuth token; its plugin API keys cannot read stats.
+          WAKATIME_API_KEY: ${{ secrets.WAKATIME_OAUTH_TOKEN }}
           ### meta
           API_BASE_URL: https://wakatime.com/api # optional
           GH_TOKEN: ${{ secrets.GH_TOKEN }}
